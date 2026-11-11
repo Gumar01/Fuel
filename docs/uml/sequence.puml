@@ -1,0 +1,52 @@
+@startuml
+hide footbox
+title Жанармай сатып алу және бонус жұмсау
+actor "Оператор" as O
+participant "service: FuelService" as S
+participant "pump: Pump" as P
+participant "card: LoyaltyCard" as C
+participant "calculator: BonusCalculator" as B
+note over O,B
+Клиенттің картасы бар. requestId бірегей.
+Төлем — симуляция; оператор paymentConfirmed нәтижесін береді.
+end note
+O -> S: sell(requestId, operator, customer, pump, liters, R, paymentConfirmed)
+activate S
+S -> S: requestId, клиент, көлемді тексеру
+S -> P: checkAvailable(liters)
+P --> S: available
+alt жарамсыз сұрау немесе қор жеткіліксіз
+ S --> O: Қате (күй өзгермейді)
+else сұрау дұрыс
+ S -> C: getBalance()
+ C --> S: balance
+ S -> C: getDiscountPerLiter()
+ C --> S: discountPerLiter
+ S -> B: quote(liters, unitPrice, discountPerLiter, R, balance)
+ B --> S: quote немесе есептеу қатесі
+ alt есептеу қатесі
+  S --> O: Қате (күй өзгермейді)
+ else есептеу сәтті
+  S --> O: Есеп: gross, discount, redeemed, cash, earned
+  alt paymentConfirmed = false
+   S --> O: Сату аяқталмады (күй өзгермейді)
+  else paymentConfirmed = true
+   group commitSale: жұмыс көшірмесі
+    S -> P: dispense(liters)
+    S -> C: redeem(R)
+    S -> C: credit(quote.earned)
+    S -> S: Transaction және Receipt құру
+    S -> S: Жаңа күйді JSON-ға сақтау
+   end
+   alt сақтау сәтті
+    S -> S: Жұмыс көшірмесін негізгі күй ету
+    S --> O: Receipt
+   else сақтау қатесі
+    S -> S: Жұмыс көшірмесін тастау
+    S --> O: Қате; бастапқы қор/баланс сақталады
+   end
+  end
+ end
+end
+deactivate S
+@enduml

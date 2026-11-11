@@ -1,0 +1,39 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", pad="0.5", nodesep="0.65", ranksep="1.0", splines=polyline, fontname="DejaVu Sans", fontsize=20];
+node [fontname="DejaVu Sans", fontsize=12, margin="0.13,0.1"];
+edge [fontname="DejaVu Sans", fontsize=10, color="#475569", arrowsize=0.8];
+subgraph cluster_system { label="HeliosFuel — жанармай және бонус жүйесі"; color="#64748b";
+prices [shape=ellipse, style="filled", fillcolor="#eff6ff", label="Отын мен бағаны\nқарау"];
+register [shape=ellipse, style="filled", fillcolor="#eff6ff", label="Клиентті тіркеу"];
+issue [shape=ellipse, style="filled", fillcolor="#eff6ff", label="Бонус картасын беру"];
+balance [shape=ellipse, style="filled", fillcolor="#eff6ff", label="Баланс пен жеке\nтарихты қарау"];
+sale [shape=ellipse, style="filled", fillcolor="#eff6ff", label="Жанармай сатуды\nрәсімдеу"];
+check [shape=ellipse, style="filled", fillcolor="#eff6ff", label="Колонка мен қорды\nтексеру"];
+calc [shape=ellipse, style="filled", fillcolor="#eff6ff", label="Соманы және\nжеңілдікті есептеу"];
+payment [shape=ellipse, style="filled", fillcolor="#eff6ff", label="Шартты төлемді\nрастау"];
+receipt [shape=ellipse, style="filled", fillcolor="#eff6ff", label="Чек қалыптастыру"];
+bonus [shape=ellipse, style="filled", fillcolor="#eff6ff", label="Бонус есептеу\nжәне қосу"];
+redeem [shape=ellipse, style="filled", fillcolor="#eff6ff", label="Бонус жұмсау"];
+manage [shape=ellipse, style="filled", fillcolor="#eff6ff", label="Баға, колонка және\nқорды басқару"];
+history [shape=ellipse, style="filled", fillcolor="#eff6ff", label="Барлық операцияны\nқарау"];
+viewreceipt [shape=ellipse, style="filled", fillcolor="#eff6ff", label="Өз чегін қарау"];
+}
+customer [shape=box, style="filled", fillcolor="#e2e8f0", label="«actor»\nКлиент"];
+operator [shape=box, style="filled", fillcolor="#e2e8f0", label="«actor»\nОператор"];
+admin [shape=box, style="filled", fillcolor="#e2e8f0", label="«actor»\nӘкімші"];
+customer -> prices [arrowhead=none, label="", taillabel="", headlabel="", labeldistance=2];
+customer -> balance [arrowhead=none, label="", taillabel="", headlabel="", labeldistance=2];
+customer -> redeem [arrowhead=none, label="", taillabel="", headlabel="", labeldistance=2];
+customer -> viewreceipt [arrowhead=none, label="", taillabel="", headlabel="", labeldistance=2];
+operator -> register [arrowhead=none, label="", taillabel="", headlabel="", labeldistance=2];
+operator -> issue [arrowhead=none, label="", taillabel="", headlabel="", labeldistance=2];
+operator -> sale [arrowhead=none, label="", taillabel="", headlabel="", labeldistance=2];
+admin -> manage [arrowhead=none, label="", taillabel="", headlabel="", labeldistance=2];
+admin -> history [arrowhead=none, label="", taillabel="", headlabel="", labeldistance=2];
+sale -> check [style=dashed, arrowhead=open, label="«include»", taillabel="", headlabel="", labeldistance=2];
+sale -> calc [style=dashed, arrowhead=open, label="«include»", taillabel="", headlabel="", labeldistance=2];
+sale -> payment [style=dashed, arrowhead=open, label="«include»", taillabel="", headlabel="", labeldistance=2];
+sale -> receipt [style=dashed, arrowhead=open, label="«include»", taillabel="", headlabel="", labeldistance=2];
+bonus -> sale [style=dashed, arrowhead=open, label="«extend»\n[карта бар, төлем сәтті]", taillabel="", headlabel="", labeldistance=2];
+redeem -> sale [style=dashed, arrowhead=open, label="«extend»\n[R > 0, карта бар]", taillabel="", headlabel="", labeldistance=2];
+}
