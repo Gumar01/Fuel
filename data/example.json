@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "operator": {"id":"O1","name":"Дежурный оператор"},
+  "station": {"id":"S1","name":"Helios Demo","address":"Алматы (учебная АЗС)",
+    "pumps":[
+      {"id":"P1","fuelType":"AI92","price":250,"stock":1000,"active":true},
+      {"id":"P2","fuelType":"AI95","price":300,"stock":1000,"active":true},
+      {"id":"P3","fuelType":"DIESEL","price":310,"stock":1000,"active":true},
+      {"id":"P4","fuelType":"LPG","price":100,"stock":1000,"active":true}
+    ]
+  },
+  "customers":[{"id":"C-DEMO","name":"Учебный клиент","card":{"number":"CARD-DEMO","balance":500,"discount":2}}],
+  "transactions":[]
+}
