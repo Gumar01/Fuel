@@ -1,0 +1,6 @@
+target/
+.idea/
+*.iml
+*.class
+data/state.json
+data/*.tmp
